@@ -1,9 +1,64 @@
 # Building For Linux
 ## Perequisites
 
+To successfully build CPACSCreator you need to have the following 3 libraries installed. These requirements are similar to TIGL. 
+
+* TIXI3
+* OpenCASCADE
+* Qt5 or Qt4 (Qt5 is preferred) 
+
+Depending which distribution you use, there is slightly different ways to get the required libraries. We have done the installation process for Debian 9 and Centos 7.5.
+
+### For Debian 9 
+
+**Install TIXI3**
+
+Clone the git repository of TIXI:  
+`git clone https://github.com/DLR-SC/tixi.git`
+
+Move into this new TIXI repository, create a folder called "build" and go inside "build":  
+`cd tixi`  
+`mkdir build`  
+`cd build`  
+
+# Create the makefiles by running cmake:
+
+$ cmake -DCMAKE_INSTALL_PREFIX=install ..
+$ make
+
+# install dependencies for tixi 
+$ sudo apt-get install libcurl4-nss-dev (or libcurl4-openssl-dev, i do not remain)
+$ sudo apt-get install libxslt-dev  
+
+copying the files of build/install into /usr/local/
+
+
+
+update packages list
+`sudo apt-get update`
+
+# install lib cmake  (make sure that the cmake version is equal to 3.9 or higher) 
+`sudo apt-get install cmake` 
+
+# installing and building oce-0.17.1 from the source code !!!!
+go to https://github.com/tpaviot/oce/wiki/Build and follow the instructions
+
+change oce lib/ include/ share/ bin/ in my laptop 
+
+# installing qt5 dependencies
+$ apt-get install qtscript5-dev
+
+
+
+
+
+
+
+
+
 Please add the tigl package repository matching your distribution via
 
-`echo 'deb http://download.opensuse.org/repositories/home:martinsiggel/xUbuntu_13.04/ /' >> /etc/apt/sources.list.d/tigl.list `
+`echo 'deb http://download.opensuse.org/repositories/home:martinsiggel/xUbuntu_13.04/ /' >> /etc/apt/sources.list.d/tigl.list `  
 `sudo apt-get update`
 
 Replace the string xUbuntu_13.04 by your distribution id. This allows installing opencascade and tixi from the tigl repository.
