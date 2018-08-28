@@ -45,8 +45,9 @@ copying all the files of "install" into "/usr/local/":
 `apt-get install qtscript5-dev`
 
 
-# installing and building oce-0.17.1 from the source code !!!!
-go to https://github.com/tpaviot/oce/wiki/Build and follow the instructions
+# installing and building oce-0.17.1 from the source code !
+
+Go to https://github.com/tpaviot/oce/ and in the OCE history section download the version 0.17.1 
 
 change oce lib/ include/ share/ bin/ in my laptop 
 
