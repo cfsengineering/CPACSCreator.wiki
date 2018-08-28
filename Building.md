@@ -53,7 +53,8 @@ Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download 
 Extract the content of the zip, go in the OCE-0.17.1 folder.
 
 Install the dependencies for the OCE library:
-
+`sudo apt-get install libfreetype6-dev`  
+`sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`
 
 change oce lib/ include/ share/ bin/ in my laptop 
 
