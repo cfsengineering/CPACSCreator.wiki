@@ -47,7 +47,13 @@ copying all the files of "install" into "/usr/local/":
 
 # installing and building oce-0.17.1 from the source code !
 
-Go to https://github.com/tpaviot/oce/ and in the OCE history section download the version 0.17.1 
+Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
+(You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
+
+Extract the content of the zip, go in the OCE-0.17.1 folder.
+
+Install the dependencies for the OCE library:
+
 
 change oce lib/ include/ share/ bin/ in my laptop 
 
