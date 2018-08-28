@@ -21,32 +21,35 @@ Move into this new TIXI repository, create a folder called "build" and go inside
 `mkdir build`  
 `cd build`  
 
-# Create the makefiles by running cmake:
+Install dependencies for TIXI  
+`sudo apt-get update`  
+`sudo apt-get install cmake`   
+`sudo apt-get install libcurl4-nss-dev`  
+`sudo apt-get install libxslt-dev`  
 
-$ cmake -DCMAKE_INSTALL_PREFIX=install ..
-$ make
+Create the makefiles by running cmake:  
+`cmake -DCMAKE_INSTALL_PREFIX=install ..`
 
-# install dependencies for tixi 
-$ sudo apt-get install libcurl4-nss-dev (or libcurl4-openssl-dev, i do not remain)
-$ sudo apt-get install libxslt-dev  
+Build TIXI with make:   
+`make`
 
-copying the files of build/install into /usr/local/
+Install TIXI library:  
+`make install`
+  
+copying all the files of "install" into "/usr/local/":    
+`cp -r install/* /usr/local/`
 
 
 
-update packages list
-`sudo apt-get update`
+**Installing qt5 dependencies**  
+`apt-get install qtscript5-dev`
 
-# install lib cmake  (make sure that the cmake version is equal to 3.9 or higher) 
-`sudo apt-get install cmake` 
 
 # installing and building oce-0.17.1 from the source code !!!!
 go to https://github.com/tpaviot/oce/wiki/Build and follow the instructions
 
 change oce lib/ include/ share/ bin/ in my laptop 
 
-# installing qt5 dependencies
-$ apt-get install qtscript5-dev
 
 
 
