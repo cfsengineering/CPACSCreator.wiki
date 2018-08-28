@@ -36,7 +36,7 @@ Build TIXI with make:
 Install TIXI library:  
 `make install`
   
-copying all the files of "install" into "/usr/local/":    
+Copy all the files of "install" into "/usr/local/":    
 `cp -r install/* /usr/local/`
 
 
@@ -45,18 +45,28 @@ copying all the files of "install" into "/usr/local/":
 `apt-get install qtscript5-dev`
 
 
-# installing and building oce-0.17.1 from the source code !
+**Install oce-0.17.1 from the source code !**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
 
-Extract the content of the zip, go in the OCE-0.17.1 folder.
+Extract the content of the zip, go in the new OCE-0.17.1 folder.
 
-Install the dependencies for the OCE library:
+Install the dependencies for the OCE library:  
 `sudo apt-get install libfreetype6-dev`  
-`sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`
+`sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`  
 
-change oce lib/ include/ share/ bin/ in my laptop 
+Create a "build" folder and go inside.  
+`mkdir build`  
+`cd build`  
+
+Create the makefiles:  
+`cmake -DOCE_INSTALL_PREFIX:PATH=$HOME/OCE  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
+
+Build OCE with make:   
+`make`  
+
+Change  lib/ include/ share/ bin/ in my laptop 
 
 
 
