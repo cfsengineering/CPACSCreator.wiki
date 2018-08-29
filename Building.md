@@ -37,7 +37,7 @@ Install TIXI library:
 `make install`
   
 Copy all the files of "install" into "/usr/local/":    
-`cp -r install/* /usr/local/`
+`sudo cp -r install/* /usr/local/`
 
 
 
@@ -61,34 +61,23 @@ Create a "build" folder and go inside.
 `cd build`  
 
 Create the makefiles:  
-`cmake -DOCE_INSTALL_PREFIX:PATH=$HOME/OCE  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
+`cmake -DOCE_INSTALL_PREFIX:PATH=../install  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
 
 Build OCE with make:   
 `make`  
+`make install/strip`  
 
-Change  lib/ include/ share/ bin/ in my laptop 
-
-
-
-
+Copy all the OCE files of "install" into "/usr/local/":    
+`sudo cp -r install/* /usr/local/`
 
 
 
 
 
 
-Please add the tigl package repository matching your distribution via
 
-`echo 'deb http://download.opensuse.org/repositories/home:martinsiggel/xUbuntu_13.04/ /' >> /etc/apt/sources.list.d/tigl.list `  
-`sudo apt-get update`
 
-Replace the string xUbuntu_13.04 by your distribution id. This allows installing opencascade and tixi from the tigl repository.
 
-Install the dependencies via
-
-`sudo apt-get install cmake libtixi-dev qt4-dev-tools liboce-dev`
-
-Remark depending the distribution of Linux that you use the package names can slightly differ. 
 
 ## Build steps
 
