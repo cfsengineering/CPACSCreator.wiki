@@ -87,10 +87,10 @@ Move into this new TIXI repository, create a folder called "build" and go inside
 
 Make sure you have cmake installed with version 3.7 or higher. If cmake is not present on your machine, you can follow the instructions of the cmake web page (https://cmake.org/install/).
 
-Install dependencies for TIXI  
-`sudo yum check-update   
-`sudo yum install curl-devel`  
-`sudo yum install libxslt-devel`  
+Install dependencies for TIXI:    
+`sudo yum check-update`     
+`sudo yum install curl-devel`    
+`sudo yum install libxslt-devel`    
 
 Create the makefiles by running cmake:  
 `cmake -DCMAKE_INSTALL_PREFIX=install ..`
