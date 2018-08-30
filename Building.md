@@ -27,6 +27,8 @@ Install dependencies for TIXI
 `sudo apt-get install libcurl4-nss-dev`  
 `sudo apt-get install libxslt-dev`  
 
+Make sure that the installed version of cmake is version 3.7 or higer.
+
 Create the makefiles by running cmake:  
 `cmake -DCMAKE_INSTALL_PREFIX=install ..`
 
@@ -73,6 +75,7 @@ Copy all the OCE files of "install" into "/usr/local/":
 
 
 ### For Centos 7
+
 The procedure is really similar to the procedure of Debian. The biggest difference is to use "yum" instead of "apt". The package names also slightly differ. 
 
 **Install TIXI3**
@@ -107,7 +110,10 @@ Copy all the files of "install" into "/usr/local/":
 
 
 **Installing qt5 dependencies**  
+`yum install qt5-qtbase-devel`   
 `yum install qt5-qtscript`  
+`yum install qt5-qtscript-devel`  
+
 
 
 **Install oce-0.17.1 from the source code !**
@@ -122,13 +128,10 @@ Install the dependencies for the OCE library:
 `yum install freeglut-devel `  
 `yum install freetype-devel`    
 `yum install tcl`    
-`yum install tcl-devel`
-`yum install tk`
-`yum install tk-devel`
+`yum install tcl-devel`  
+`yum install tk`  
+`yum install tk-devel`  
   
-
-
-`sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`  
 
 Create a "build" folder and go inside.  
 `mkdir build`  
@@ -150,44 +153,37 @@ Copy all the needed OCE files into "/usr/local/":
 
 
 
-
-
-
-
-
-
-
+At this point, you should have all the needed files to compile the TIGL and CPACSCreator code from the sources!
 
 ## Build steps
 
-Download and extract the tigl source. For this tutorial, TiGL is extracted to $HOME/src/tigl.   
+Download the CPACSCreator source code. 
+`git clone https://github.com/cfsengineering/CPACSCreator.git`  
 
-Open a command shell, enter into the TiGL directory and create a build directory by:
+Enter into the new "CPACSCreator" directory, create a "build" directory and move into the "build" directory:
+`mkdir build`  
+`cd build`  
 
-`cd $HOME/src/tigl`  
-`mkdir build`
 
-Create the makefiles by running cmake:
-
+Create the makefiles by running cmake (cmake version should be higher or equal to 3.7) :
 `cmake -DCMAKE_INSTALL_PREFIX=install ..`
 
-Make sure that you have a cmake version higher or equal to 3.9. In some case, when there exist multiple cmake version on the machine, you need to use:
-
-`cmake3 -DCMAKE_INSTALL_PREFIX=install ..`
-
-
-If no errors occured, build TiGL:
-
+Build CPACSCreator and TiGL:
 `make`
 
 If you have dependencies issues. Check that the right libraries are installed. As said before, the package names for one distribution to another can differ. 
 
-(Optional) install TiGL:
+Install CPACSCreator and TiGL:
+`make install`  
 
-(sudo) make install
+Copy the CPACSCreator and TiGL files into "/usr/local/":    
+`sudo cp -r install/* /usr/local/`  
 
-sudo is only required, if you want to install it into a system path like /usr/local
+CPACSCreator, TIGL and CPACSCreatorLib should be now installed on your machine. You can start CPACSCreator by typing tigl-viewer-3 in a terminal.
+
+
+
 
 
 ## Alternatives
-Is it also possible to open the project with CLion or QtCreator. In fact, it should work with any IDE compatible with cmake. For CLion simply open the folder containing the primary cmake file.  
+Once you have installed the perequisites, it is possible to open the project with CLion or QtCreator. In fact, it should work with any IDE compatible with cmake. For CLion simply open the folder containing the primary cmake file.  
