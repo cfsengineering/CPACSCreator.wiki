@@ -107,7 +107,7 @@ Copy all the files of "install" into "/usr/local/":
 
 
 **Installing qt5 dependencies**  
-`apt-get install qtscript5-dev`
+`yum install qt5-qtscript`  
 
 
 **Install oce-0.17.1 from the source code !**
@@ -118,22 +118,36 @@ Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download 
 Extract the content of the zip, go in the new OCE-0.17.1 folder.
 
 Install the dependencies for the OCE library:  
-`sudo apt-get install libfreetype6-dev`  
+`yum install mesa-libGL-devel` 
+`yum install freeglut-devel `  
+`yum install freetype-devel`    
+`yum install tcl`    
+`yum install tcl-devel`
+`yum install tk`
+`yum install tk-devel`
+  
+
+
 `sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`  
 
 Create a "build" folder and go inside.  
 `mkdir build`  
 `cd build`  
 
-Create the makefiles:  
-`cmake -DOCE_INSTALL_PREFIX:PATH=../install  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
+Create the makefiles (Replace $BUILD_DIR by the absolute path of the build folder) :  
+`cmake -DOCE_INSTALL_PREFIX:PATH=$BUILD_DIR/install  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
+
 
 Build OCE with make:   
 `make`  
 `make install/strip`  
 
-Copy all the OCE files of "install" into "/usr/local/":    
-`sudo cp -r install/* /usr/local/`
+Copy all the needed OCE files into "/usr/local/":    
+`sudo cp -R bin /usr/local/`  
+`sudo cp -R lib /usr/local/`  
+`sudo cp -R share /usr/local/`  
+`sudo cp -R include /usr/local/`  
+
 
 
 
