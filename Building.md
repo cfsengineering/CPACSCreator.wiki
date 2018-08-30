@@ -72,6 +72,71 @@ Copy all the OCE files of "install" into "/usr/local/":
 
 
 
+### For Centos 7
+The procedure is really similar to the procedure of Debian. The biggest difference is to use "yum" instead of "apt". The package names also slightly differ. 
+
+**Install TIXI3**
+
+Clone the git repository of TIXI:  
+`git clone https://github.com/DLR-SC/tixi.git`
+
+Move into this new TIXI repository, create a folder called "build" and go inside "build":  
+`cd tixi`  
+`mkdir build`  
+`cd build`  
+
+Make sure you have cmake installed with version 3.7 or higher. If cmake is not present on your machine, you can follow the instructions of the cmake web page (https://cmake.org/install/).
+
+Install dependencies for TIXI  
+`sudo yum check-update   
+`sudo yum install curl-devel`  
+`sudo yum install libxslt-devel`  
+
+Create the makefiles by running cmake:  
+`cmake -DCMAKE_INSTALL_PREFIX=install ..`
+
+Build TIXI with make:   
+`make`
+
+Install TIXI library:  
+`make install`
+  
+Copy all the files of "install" into "/usr/local/":    
+`sudo cp -r install/* /usr/local/`
+
+
+
+**Installing qt5 dependencies**  
+`apt-get install qtscript5-dev`
+
+
+**Install oce-0.17.1 from the source code !**
+
+Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
+(You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
+
+Extract the content of the zip, go in the new OCE-0.17.1 folder.
+
+Install the dependencies for the OCE library:  
+`sudo apt-get install libfreetype6-dev`  
+`sudo apt-get install tcl-dev tk-dev mesa-common-dev libjpeg-dev libtogl-dev`  
+
+Create a "build" folder and go inside.  
+`mkdir build`  
+`cd build`  
+
+Create the makefiles:  
+`cmake -DOCE_INSTALL_PREFIX:PATH=../install  -DOCE_WITH_FREEIMAGE:BOOL=ON -DOCE_WITH_GL2PS:BOOL=ON -DOCE_DRAW:BOOL=ON ..`
+
+Build OCE with make:   
+`make`  
+`make install/strip`  
+
+Copy all the OCE files of "install" into "/usr/local/":    
+`sudo cp -r install/* /usr/local/`
+
+
+
 
 
 
