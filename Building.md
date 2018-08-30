@@ -160,29 +160,27 @@ At this point, you should have all the needed files to compile the TIGL and CPAC
 Download the CPACSCreator source code. 
 `git clone https://github.com/cfsengineering/CPACSCreator.git`  
 
-Enter into the new "CPACSCreator" directory, create a "build" directory and move into the "build" directory:
+Enter into the new "CPACSCreator" directory, create a "build" directory and move into the "build" directory:  
 `mkdir build`  
 `cd build`  
 
-
-Create the makefiles by running cmake (cmake version should be higher or equal to 3.7) :
+Create the makefiles by running cmake (cmake version should be higher or equal to 3.7):  
 `cmake -DCMAKE_INSTALL_PREFIX=install ..`
 
-Build CPACSCreator and TiGL:
+Build CPACSCreator and TiGL:  
 `make`
 
 If you have dependencies issues. Check that the right libraries are installed. As said before, the package names for one distribution to another can differ. 
 
-Install CPACSCreator and TiGL:
+Install CPACSCreator and TiGL:  
 `make install`  
+
+At this point, if the build is perform correctly you can open the CPACSCreator software by going into the "install/bin" folder and double click on tiglviewer-3. If you want to install CPACSCreator as another program, you can simply copy the files to the system path as the next step does:
 
 Copy the CPACSCreator and TiGL files into "/usr/local/":    
 `sudo cp -r install/* /usr/local/`  
 
-CPACSCreator, TIGL and CPACSCreatorLib should be now installed on your machine. You can start CPACSCreator by typing tigl-viewer-3 in a terminal.
-
-
-
+CPACSCreator, TIGL and CPACSCreatorLib should be now installed on your machine. You can start CPACSCreator by typing tiglviewer-3 in a terminal.
 
 
 ## Alternatives
