@@ -49,10 +49,10 @@ Copy all the files of "install" into "/usr/local/":
 
 **3. Install oce-0.17.1**
 
-There is two solutions for this either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build oce from source. 
-The binaries from TiGL patch a bug of oce (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
+There is two solutions for install OCE either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build OCE from source. 
+The binaries from TiGL patch a bug of OCE (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
 
-**3.1 oce-0.17.1 from the source code**
+**3.1 Install oce-0.17.1 from the source code option**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
@@ -120,12 +120,13 @@ Copy all the files of "install" into "/usr/local/":
 `yum install qt5-qtscript-devel`  
 
 
+
 **3. Install oce-0.17.1**
 
-There is two solutions for this either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build oce from source. 
-The binaries from TiGL patch a bug of oce (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
+There is two solutions for install OCE either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build OCE from source. 
+The binaries from TiGL patch a bug of OCE (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
 
-**3.1 oce-0.17.1 from the source code**
+**3.1 Install oce-0.17.1 from the source code option**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
@@ -175,9 +176,9 @@ Enter into the new "CPACSCreator" directory, create a "build" directory and move
 `cd build`  
 
 Create the makefiles by running cmake (cmake version should be higher or equal to 3.7):  
-`cmake -DCMAKE_INSTALL_PREFIX=install DTIGL_OCE_COONS_PATCHED=ON ..`
-or 
-`cmake -DCMAKE_INSTALL_PREFIX=install DTIGL_OCE_COONS_PATCHED=ON ..` (if you don't have installed the patched version)
+`cmake -DCMAKE_INSTALL_PREFIX=install DTIGL_OCE_COONS_PATCHED=ON ..`   
+or    
+`cmake -DCMAKE_INSTALL_PREFIX=install ..` (if you don't have installed the patched version)
 
 Build CPACSCreator and TiGL:  
 `make`
