@@ -9,7 +9,7 @@ To successfully build CPACSCreator you need to have the following 3 libraries in
 
 Depending which distribution you use, there is slightly different ways to get the required libraries. We have done the installation process for Debian 9 and Centos 7.5.
 
-### For Debian 9 
+### Perequisites For Debian 9 
 
 **1. Install TIXI3**
 
@@ -79,7 +79,7 @@ Copy all the OCE files of "install" into "/usr/local/":
 
 
 
-### For Centos 7
+### Perequisites For Centos 7
 
 The procedure is really similar to the procedure of Debian. The biggest difference is to use "yum" instead of "apt". The package names also slightly differ. 
 
