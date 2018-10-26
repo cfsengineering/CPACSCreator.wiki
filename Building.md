@@ -11,7 +11,7 @@ Depending which distribution you use, there is slightly different ways to get th
 
 ### For Debian 9 
 
-**Install TIXI3**
+**1. Install TIXI3**
 
 Clone the git repository of TIXI:  
 `git clone https://github.com/DLR-SC/tixi.git`
@@ -43,11 +43,16 @@ Copy all the files of "install" into "/usr/local/":
 
 
 
-**Installing qt5 dependencies**  
+**2. Installing qt5 dependencies**  
 `apt-get install qtscript5-dev`
 
 
-**Install oce-0.17.1 from the source code !**
+**3. Install oce-0.17.1**
+
+There is two solutions for this either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build oce from source. 
+The binaries from TiGL patch a bug of oce (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
+
+**3.1 oce-0.17.1 from the source code**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
@@ -78,7 +83,7 @@ Copy all the OCE files of "install" into "/usr/local/":
 
 The procedure is really similar to the procedure of Debian. The biggest difference is to use "yum" instead of "apt". The package names also slightly differ. 
 
-**Install TIXI3**
+**1. Install TIXI3**
 
 Clone the git repository of TIXI:  
 `git clone https://github.com/DLR-SC/tixi.git`
@@ -109,14 +114,18 @@ Copy all the files of "install" into "/usr/local/":
 
 
 
-**Installing qt5 dependencies**  
+**2. Installing qt5 dependencies**  
 `yum install qt5-qtbase-devel`   
 `yum install qt5-qtscript`  
 `yum install qt5-qtscript-devel`  
 
 
+**3. Install oce-0.17.1**
 
-**Install oce-0.17.1 from the source code !**
+There is two solutions for this either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build oce from source. 
+The binaries from TiGL patch a bug of oce (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
+
+**3.1 oce-0.17.1 from the source code**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
@@ -155,6 +164,7 @@ Copy all the needed OCE files into "/usr/local/":
 
 At this point, you should have all the needed files to compile the TIGL and CPACSCreator code from the sources!
 
+
 ## Build steps
 
 Download the CPACSCreator source code. 
@@ -165,7 +175,9 @@ Enter into the new "CPACSCreator" directory, create a "build" directory and move
 `cd build`  
 
 Create the makefiles by running cmake (cmake version should be higher or equal to 3.7):  
-`cmake -DCMAKE_INSTALL_PREFIX=install ..`
+`cmake -DCMAKE_INSTALL_PREFIX=install DTIGL_OCE_COONS_PATCHED=ON ..`
+or 
+`cmake -DCMAKE_INSTALL_PREFIX=install DTIGL_OCE_COONS_PATCHED=ON ..` (if you don't have installed the patched version)
 
 Build CPACSCreator and TiGL:  
 `make`
