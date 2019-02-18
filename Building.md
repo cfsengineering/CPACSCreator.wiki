@@ -50,7 +50,14 @@ Copy all the files of "install" into "/usr/local/":
 **3. Install oce-0.17.1**
 
 There is two solutions for install OCE either download the binaries from TiGl project "https://build.opensuse.org/package/show/science:dlr/OCE" and install it or build OCE from source. 
-The binaries from TiGL patch a bug of OCE (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.     
+The binaries from TiGL patch a bug of OCE (see issue https://github.com/DLR-SC/tigl/issues/514). So it's the preferred solution. 
+
+**3.1.a Install oce-0.17 from binaries**
+
+Download and extract the dev and standard rpm from "https://build.opensuse.org/package/show/science:dlr/OCE". Delete all previous version of OCE. Copy every files from this two repositories into /usr from you computuer 
+
+(deprecated: Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.)     
+
 
 **3.1 Install oce-0.17.1 from the source code option**
 
