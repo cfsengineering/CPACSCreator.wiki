@@ -59,7 +59,7 @@ Download and extract the dev and standard rpm from "https://build.opensuse.org/p
 (deprecated: Do not forget to set the cmake option TIGL_OCE_COONS_PATCHED=ON if you install the patched version on your computer.)     
 
 
-**3.1 Install oce-0.17.1 from the source code option**
+**3.1.b Install oce-0.17.1 from the source code**
 
 Go to https://github.com/tpaviot/oce/ and in the "OCE history" section download the version 0.17.1 .  
 (You can also download this code from our git at https://github.com/cfsengineering/CPACSCreator/blob/cpacs_3/thirdparty/OCE-0.17.1/oce-OCE-0.17.1.zip) 
